@@ -47,7 +47,7 @@ else
   cp target/site/jacoco/jacoco.csv "$out/jacoco-start.csv"
   pit pit-start
   revision 1b1c380
-  measure mvn-test-red 'Tests run: 38, Failures: 5' test
+  measure mvn-test-red 'Tests run: 38, Failures: 5, Errors: 0, Skipped: 0,' test
   revision 87d32b6
   measure mvn-verify-fixed ok clean verify
   cp target/site/jacoco/jacoco.csv "$out/jacoco-fixed.csv"
