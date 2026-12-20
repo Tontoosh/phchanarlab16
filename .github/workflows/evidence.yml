@@ -1,0 +1,26 @@
+name: Lab evidence
+on:
+  push:
+    branches: [ci/lab16-evidence]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    env:
+      FINAL_REF: '713317606eba436905ca8ad850b37732d0ad5bdf'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: bash .github/measure-lab.sh 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurements
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
