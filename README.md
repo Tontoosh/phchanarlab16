@@ -26,7 +26,7 @@ OS name: "linux", version: "7.2.14-arch1-1", arch: "amd64", family: "unix"
 | Үе шат | Тест | Алдаа | JaCoCo |
 |---|---:|---:|---|
 | [Starter](results/local-start.txt) | 8 | 0 | [18/18 мөр, 15/16 салаа](results/jacoco-start.csv) |
-| [Заагийн тест нэмсний дараа](results/local-test-red.txt) | 38 | 5 | Тестийн шатанд зогссон |
+| [Заагийн тест нэмсний дараа](results/mvn-test-red.txt) | 38 | 5 | Тестийн шатанд зогссон |
 | [Гурван засварын дараа](results/local-fixed.txt) | 38 | 0 | [18/18 мөр, 16/16 салаа](results/jacoco-fixed.csv) |
 | [Нэмэлт тестүүдтэй эцсийн хувилбар](results/local-final.txt) | 43 | 0 | Хамралтын 80%-ийн босгыг давсан |
 
