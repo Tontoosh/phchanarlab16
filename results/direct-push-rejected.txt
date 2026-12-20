@@ -1,0 +1,10 @@
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Tontoosh/phchanarlab16/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "build" is expected.        
+remote: 
+To https://github.com/Tontoosh/phchanarlab16.git
+ ! [remote rejected] 2f25b714109b6891f132a12333326dfe43942e15 -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Tontoosh/phchanarlab16.git'
