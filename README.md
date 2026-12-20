@@ -69,6 +69,15 @@ GitHub-ийн идэвхтэй main ruleset нь PR, шинэчлэгдсэн с
 
 [PR #1](https://github.com/Tontoosh/phchanarlab16/pull/1)-ийн 10 commit нэг push-ээр орсон тул Checks хэсэгт завсрын улаан run байхгүй. Таван тест унасныг 1b1c380 хувилбарыг дахин ажиллуулсан [Maven лог](results/mvn-test-red.txt) харуулна.
 
+### Git workflow-ийг давтан шалгасан нь
+
+Анхны PR #1–#2-ийн merge түүхийг хадгалж, starter commit-оос `replay/lab16-starter` салбар үүсгэн 2026-12-20-нд дутуу байсан workflow-ийг давтан гүйцэтгэсэн.
+
+| Давтан PR | CI ба хэмжилтийн нотолгоо |
+|---|---|
+| [PR #5 – Зааг тест ба алдааны засвар](https://github.com/Tontoosh/phchanarlab16/pull/5) | `1b1c380`-ийн [улаан CI](https://github.com/Tontoosh/phchanarlab16/actions/runs/50619717023) дээр 38 тестийн 5 нь унасан. Гурван засварын дараах `87d32b6`-ийн [ногоон CI](https://github.com/Tontoosh/phchanarlab16/actions/runs/50619794623) дээр 38 тест бүгд тэнцсэн. [Улаан лог](results/replay-ci-red.txt), [ногоон лог](results/replay-ci-green.txt). |
+| [PR #6 – Mutation тест](https://github.com/Tontoosh/phchanarlab16/pull/6) | `60ac262` хувилбарын нэмэлт таван тест тусдаа PR-д орж, [CI](https://github.com/Tontoosh/phchanarlab16/actions/runs/50619949291) дээр 43 тест бүгд тэнцсэн. [CI лог](results/replay-mutation-ci.txt). PIT-ийг анхны хэмжилтийн workflow-оор [дахин ажиллуулж](https://github.com/Tontoosh/phchanarlab16/actions/runs/50584764557/attempts/2) 31/31 (100%) оноог хоёр хувилбарт баталгаажуулав. [Өмнөх лог](results/replay-pit-before.txt), [дараах лог](results/replay-pit-after.txt). |
+
 ## Дүгнэлт
 
 Эхний найман тест үнийн тооцооны 18 мөрийг бүгдийг нь ажиллуулсан ч 6 болон 65 настай зорчигчийн үнийг шалгаагүй. 5 ба 6, 64 ба 65 насыг хослуулж шалгахад тариф солигдох хоёр зааг дээр алдаа илэрсэн. Амралтын өдрийн тест зөвхөн үнэ өссөн эсэхийг шалгадаг тул 5 хувийн нэмэгдлийг ч зөв гэж үзэж байв. Харин 10 000 төгрөгийн тасалбар 12 000 болох ёстой гэж заахад бодит үнэ 10 500 гарсан. Насны хоёр нөхцөл болон нэмэгдлийн томьёог засахад өмнө нь унасан таван тест бүгд тэнцсэн.
