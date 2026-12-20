@@ -122,4 +122,17 @@ class TicketPricingTest {
     void invalidGroupThrows(boolean weekend, int groupSize) {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(30, weekend, groupSize));
     }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 121})
+    void finalPriceRejectsInvalidAge(int age) {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, true, 10));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"6, 6000, 5100", "18, 12000, 10200", "65, 4800, 4080"})
+    void weekendDiscountUsesAgeSpecificPrice(int age, int singlePrice, int groupPrice) {
+        assertEquals(singlePrice, tp.finalPrice(age, true, 1));
+        assertEquals(groupPrice, tp.finalPrice(age, true, Integer.MAX_VALUE));
+    }
 }
