@@ -7,17 +7,17 @@
 ## Ажлын орчин
 
 ```text
-openjdk version "25.0.5.0.3" 2026-10-24
-OpenJDK Runtime Environment (build 25.0.5.0.3)
-OpenJDK 64-Bit Server VM (build 25.0.5.0.3, mixed mode, sharing)
-Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
-Maven home: /usr/share/java/maven
-Java version: 25.0.5.0.3, vendor: Arch Linux, runtime: /usr/lib/jvm/java-25-openjdk
-Default locale: en, platform encoding: UTF-8, time zone: Asia/Ulaanbaatar
-OS name: "linux", version: "7.2.14-arch1-1", arch: "amd64", family: "unix"
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+Maven home: /usr/share/apache-maven-3.9.15
+Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
 ```
 
-Төслийг Java 17-д зориулж хөрвүүлнэ. Actions-ийн `build` ажил Temurin 17 дээр `mvn -B verify` ажиллуулахаар тохирсон. Локал хувилбаруудыг [versions.txt](results/versions.txt)-д хадгалсан.
+Төслийг Java 17-д зориулж хөрвүүлнэ. Actions-ийн `build` ажил Temurin 17 дээр `mvn -B verify` ажиллуулахаар тохирсон. Хэмжилт хийсэн runner-ийн хувилбаруудыг [versions.txt](results/versions.txt)-д хадгалсан.
 
 ## Тест дизайн ба гүйцэтгэл
 
@@ -46,11 +46,11 @@ OS name: "linux", version: "7.2.14-arch1-1", arch: "amd64", family: "unix"
 
 | Хувилбар | Лог | Generated / Killed / Score |
 |---|---|---|
-| Starter | [pit-start.txt](results/pit-start.txt) | Хэмжилт эхлээгүй |
-| Үнийн засвар, заагийн тестүүд | [pit-before.txt](results/pit-before.txt) | Хэмжилт эхлээгүй |
-| Нэмэлт 5 тестийн дараа | [pit-after.txt](results/pit-after.txt) | Хэмжилт эхлээгүй |
+| Starter | [pit-start.txt](results/pit-start.txt) | 31 / 23 / 74% |
+| Үнийн засвар, заагийн тестүүд | [pit-before.txt](results/pit-before.txt) | 31 / 31 / 100% |
+| Нэмэлт 5 тестийн дараа | [pit-after.txt](results/pit-after.txt) | 31 / 31 / 100% |
 
-PIT 1.16.1 локал кэшэд байгаагүй бөгөөд Maven Central-ийн хаяг тайлагдаагүй. Шинэ таван тестээс хоёр нь `finalPrice` хүчингүй насыг цааш дамжуулахад exception гарч байгааг шалгана. Гурван параметртэй тохиолдол нь хүүхэд, том хүн, ахмадын амралтын өдрийн үнийг дангаар нь болон хамгийн том `int` хэмжээтэй бүлэгт тулгана. Эдгээр тест хэдэн мутант устгасныг PIT ажиллуулж байж тогтооно.
+Заагийн тестүүд эхний хоёр тарифын шилжилт, хүчингүй оролт болон үнийн хоёр хувийг яг дүнгээр шалгаснаар PR #1 дээр бүх мутант устсан.
 
 ```bash
 mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
@@ -63,7 +63,9 @@ mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
 | Зөв байдал | `TicketPricing.basePrice` дахь ахмадын нөхцөл | 65-ыг бүлэгт багтаахын зэрэгцээ 64-ийг насанд хүрэгчдийн бүлэгт үлдээх ёстой. Хоёр талын тест хоёулаа ногоон. |
 | Тест | `finalPriceByDayAndGroup` дахь бүлгийн хэмжээ 9, 10 | Ижил нас, ижил гарагт бүлгийн хэмжээг солиход 12 000-аас 10 200 болж буурдаг. Хувь тогтмол буруу болохыг энэ хос илрүүлнэ. |
 
-Эдгээр нь локал кодын ажиглалт. Эхний `c74711c` commit-ийг GitHub-ийн `main` салаанд push хийсэн. Одоогоор `main`-ийн хамгаалалт, татгалзсан шууд push, хоёр PR, inline review болон Actions-ийн улаан → ногоон түүх баталгаажаагүй.
+GitHub-ийн идэвхтэй main ruleset нь PR, шинэчлэгдсэн салаа болон амжилттай build шаардана. Force push хориотой. [Шууд push-ийн татгалзал](results/direct-push-rejected.txt).
+
+Код main-д өмнө нь орсон. Дараах салааны merged PR болон түүний checks түүхийг баталгаажуулж чадаагүй: feature/spec-tests, feature/mutation.
 
 ## Дүгнэлт
 
@@ -78,16 +80,4 @@ mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
 mvn -B clean verify
 ```
 
-Локал кэшээр зөвхөн хөрвүүлэлт, JUnit, JaCoCo-г ажиллуулсан команд:
-
-```bash
-mvn -o -B \
-  org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent \
-  org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile \
-  org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile \
-  org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test \
-  org.jacoco:jacoco-maven-plugin:0.8.12:report \
-  org.jacoco:jacoco-maven-plugin:0.8.12:check@coverage-check
-```
-
-Шинэ clone дээрх [бүрэн build-ийн лог](results/clean-clone-verify.txt) Checkstyle plugin татаж чадаагүйг, [локал тестийн лог](results/clean-clone-local.txt) JUnit болон JaCoCo-ийн үр дүнг харуулна.
+[Java 17 дээр шинэ clone-д ажиллуулсан бүрэн шалгалтын лог](results/clean-clone-verify.txt).
