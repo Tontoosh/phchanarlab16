@@ -1,0 +1,68 @@
+build	Build, style check, test, coverage	﻿2026-12-20T11:36:08.8937179Z ##[group]Run mvn -B verify
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8937998Z ^[[36;1mmvn -B verify^[[0m
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8972810Z shell: /usr/bin/bash -e {0}
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8973481Z env:
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8974263Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8975563Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8976681Z   MAVEN_ARGS: -ntp
+build	Build, style check, test, coverage	2026-12-20T11:36:08.8977222Z ##[endgroup]
+build	Build, style check, test, coverage	2026-12-20T11:36:09.8888534Z [INFO] Scanning for projects...
+build	Build, style check, test, coverage	2026-12-20T11:36:09.9397650Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:09.9418140Z [INFO] --------------------< mn.edu.must.sqat:lab16-final >--------------------
+build	Build, style check, test, coverage	2026-12-20T11:36:09.9419018Z [INFO] Building lab16-final 1.0
+build	Build, style check, test, coverage	2026-12-20T11:36:09.9419762Z [INFO]   from pom.xml
+build	Build, style check, test, coverage	2026-12-20T11:36:09.9420861Z [INFO] --------------------------------[ jar ]---------------------------------
+build	Build, style check, test, coverage	2026-12-20T11:36:10.0793049Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:10.0807373Z [INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8214732Z [INFO] Starting audit...
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8237553Z Audit done.
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8288291Z [INFO] You have 0 Checkstyle violations.
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8327232Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8327734Z [INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8978690Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/phchanarlab16/phchanarlab16/target/jacoco.exec
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8980880Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:10.8983090Z [INFO] --- resources:3.4.0:resources (default-resources) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:10.9466784Z [INFO] skip non existing resourceDirectory /home/runner/work/phchanarlab16/phchanarlab16/src/main/resources
+build	Build, style check, test, coverage	2026-12-20T11:36:10.9468313Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:10.9497832Z [INFO] --- compiler:3.15.0:compile (default-compile) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:11.0049072Z [INFO] Recompiling the module because of changed source code.
+build	Build, style check, test, coverage	2026-12-20T11:36:11.0103451Z [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3427678Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3451451Z [INFO] --- resources:3.4.0:testResources (default-testResources) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3485333Z [INFO] skip non existing resourceDirectory /home/runner/work/phchanarlab16/phchanarlab16/src/test/resources
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3494419Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3495010Z [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3517304Z [INFO] Recompiling the module because of changed dependency.
+build	Build, style check, test, coverage	2026-12-20T11:36:11.3547129Z [INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+build	Build, style check, test, coverage	2026-12-20T11:36:11.4987943Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:11.4997388Z [INFO] --- surefire:3.2.5:test (default-test) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:11.6095379Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+build	Build, style check, test, coverage	2026-12-20T11:36:11.6353555Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:11.6360116Z [INFO] -------------------------------------------------------
+build	Build, style check, test, coverage	2026-12-20T11:36:11.6367614Z [INFO]  T E S T S
+build	Build, style check, test, coverage	2026-12-20T11:36:11.6368053Z [INFO] -------------------------------------------------------
+build	Build, style check, test, coverage	2026-12-20T11:36:12.3055013Z [INFO] Running mn.edu.must.sqat.TicketPricingTest
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5218008Z [INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in mn.edu.must.sqat.TicketPricingTest
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5471384Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5472091Z [INFO] Results:
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5473155Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5473496Z [INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5473945Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5530513Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:12.5530911Z [INFO] --- jar:3.5.0:jar (default-jar) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:12.6888575Z [INFO] Building jar: /home/runner/work/phchanarlab16/phchanarlab16/target/lab16-final-1.0.jar
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7121599Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7137451Z [INFO] --- jacoco:0.8.12:report (report) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7171525Z [INFO] Loading execution data file /home/runner/work/phchanarlab16/phchanarlab16/target/jacoco.exec
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7424123Z [INFO] Analyzed bundle 'lab16-final' with 1 classes
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7650681Z [INFO] 
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7667645Z [INFO] --- jacoco:0.8.12:check (coverage-check) @ lab16-final ---
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7690066Z [INFO] Loading execution data file /home/runner/work/phchanarlab16/phchanarlab16/target/jacoco.exec
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7694116Z [INFO] Analyzed bundle 'lab16-final' with 1 classes
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7725859Z [INFO] All coverage checks have been met.
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7737619Z [INFO] ------------------------------------------------------------------------
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7748380Z [INFO] BUILD SUCCESS
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7750098Z [INFO] ------------------------------------------------------------------------
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7750579Z [INFO] Total time:  2.904 s
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7750829Z [INFO] Finished at: 2026-12-20T11:36:12Z
+build	Build, style check, test, coverage	2026-12-20T11:36:12.7751136Z [INFO] ------------------------------------------------------------------------
